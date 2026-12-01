@@ -15,7 +15,6 @@ var ICE=[{urls:["stun:stun.l.google.com:19302","stun:stun1.l.google.com:19302"]}
 var LG=["ckb","en","ar","bdn","bdl"];
 var S={
 no_val:["نییە","None","لا يوجد","نینە","Nîne"],
-ph_opt:["ئارەزوومەندانە","optional","اختياري","ب ئارەزووی خۆ","bi daxwaza xwe"],
 tab_chats:["پەیوەندییەکان","Contacts","الاتصالات","پەیوەندی","Têkilî"],
 tab_fb:["ڕەخنە و پێشنیار","Feedback","ملاحظات واقتراحات","ڕەخنە و پێشنیار","Rexne û pêşniyar"],
 fbwarn:[
@@ -73,6 +72,52 @@ fb_empty:["سەرەتا شتێک بنووسە","Write something first","اكتب
 fb_in:["ڕەخنە و پێشنیارە هاتووەکان (تەنها تۆ دەیانبینیت)","Received feedback (only you can see this)","الملاحظات الواردة (أنت فقط ترى هذا)","ڕەخنە و پێشنیارێن هاتی (تنێ تو دبینی)","Rexne û pêşniyarên hatî (tenê tu dibînî)"],
 fb_none:["هێشتا هیچ ڕەخنەیەک نەهاتووە","No feedback yet","لا توجد ملاحظات بعد","هێشتا چ ڕەخنە نەهاتینە","Hê tu rexne nehatine"],
 off_need:["ئەم بەشە تەنها کاتێک کار دەکات کە بە ئەژمارەوە چووبیتە ژوورەوە و ئینتەرنێت هەبێت","This section needs an account and an internet connection","يتطلب هذا القسم حسابًا واتصالًا بالإنترنت","ڤی بەشی پێدڤی ب ئەژمارەکێ و ئینتەرنێتێ هەیە","Ev beş hewceyî hesabek û înternetê ye"],
+ph_opt:["پشکنراو","verified","مُحقّق","پشکنراو","verkirî"],
+otp_send:["ناردنی کۆد","Send code","إرسال الرمز","هنارتنا کۆدی","Koda bişîne"],
+otp_sent:["کۆدێک نێردرا بۆ {p}","A code was sent to {p}","تم إرسال رمز إلى {p}","کۆدەک هاتە هنارتن بۆ {p}","Kodek ji bo {p} hat şandin"],
+otp_ph:["کۆدی 6 ژمارەیی","6-digit code","الرمز المكوّن من 6 أرقام","کۆدێ 6 ژمارەیی","Koda 6 reqeman"],
+otp_verify:["پشکنین","Verify","تحقّق","پشکنین","Piştrastkirin"],
+otp_resend:["دووبارە ناردنەوە","Resend","إعادة الإرسال","دووبارە هنارتن","Dîsa bişîne"],
+otp_wait:["چاوەڕێبە {s}چ","Wait {s}s","انتظر {s}ث","چاڤەڕێ بە {s}چ","Bisekine {s}ç"],
+otp_ok:["ژمارەکە پشکنرا ✅","Phone verified ✅","تم التحقق من الرقم ✅","ژمارە هاتە پشکنین ✅","Hejmar hat piştrastkirin ✅"],
+otp_change:["گۆڕینی ژمارە","Change number","تغيير الرقم","گۆڕینا ژمارێ","Hejmarê biguherîne"],
+otp_err_phone:["ژمارەی تەلەفۆنەکە هەڵەیە","That phone number looks wrong","رقم الهاتف غير صحيح","ژمارا تەلەفونێ هەلەیە","Hejmara telefonê şaş e"],
+otp_err_code:["کۆدەکە هەڵەیە","That code is wrong","الرمز غير صحيح","کۆد هەلەیە","Kod şaş e"],
+otp_err_many:["هەوڵدانی زۆر درا، دواتر هەوڵ بدەرەوە","Too many attempts, try again later","محاولات كثيرة، أعد المحاولة لاحقًا","گەلەک هەولدان هاتنە دان، پاشی دووبارە هەول بدە","Gelek hewldan hatin dayîn, paşê dîsa biceribîne"],
+otp_err_used:["ئەم ژمارەیە پێشتر بۆ هەژمارێکی تر بەکارهاتووە","This number is already linked to another account","هذا الرقم مرتبط بحساب آخر","ئەڤ ژمارە بەری بۆ هەژمارەکا دی هاتیە بکارئینان","Ev hejmar berê ji bo hesabekî din hatiye bikaranîn"],
+otp_err_other:["هەڵەیەک ڕوویدا، دووبارە هەوڵ بدەرەوە","Something went wrong, try again","حدث خطأ، أعد المحاولة","هەلەیەک ڕویدا، دووبارە هەول بدە","Tiştek çewt çû, dîsa biceribîne"],
+otp_required_toast:["سەرەتا ژمارەی تەلەفۆنەکەت پشکنە","Please verify your phone number first","يرجى التحقق من رقم هاتفك أولًا","ب دەستپێکێ ژمارا تەلەفونا خۆ پشکنە","Pêşî hejmara telefona xwe piştrast bike"],
+id_t:["وێنەی ڕووخسار بۆ سەلامەتی","Safety face photo","صورة الوجه للسلامة","وێنەیێ ڕوخسارێ بۆ سەلامەتیێ","Wêneyê rû ji bo ewlehiyê"],
+id_notice:[
+"ئەم وێنەیە وێنەیەکی ئاسایی نییە، ڕاستەوخۆ لە کامێرا وەردەگیرێت بۆ ئەوەی دڵنیابین ئەمە ڕاستی خۆتی. تەنها بۆ پاراستنی سەلامەتی گیانی بەکارهێنەران بەکاردێت ئەگەر هەر حاڵەتێکی نەخوازراو ڕووبدات. کەس ناتوانێت ئەم وێنەیە ببینێت، تەنها بەڕێوەبەری وێبسایتەکە لە کاتی پێویستدا.",
+"This isn't an ordinary photo — it's captured live from the camera to confirm it's really you. It is used only to protect the safety of users if an unwanted incident ever happens. No one can see this photo; only the website's operator can, and only when it's truly needed.",
+"هذه ليست صورة عادية، بل تُلتقط مباشرة من الكاميرا للتأكد من أنها أنت فعلًا. تُستخدم فقط لحماية سلامة المستخدمين في حال وقوع أي حادثة غير مرغوبة. لا يمكن لأحد رؤية هذه الصورة، سوى مشغّل الموقع، وعند الحاجة الفعلية فقط.",
+"ئەڤ وێنە وێنەیەکا ئاسایی نینە، ڕاستەوخۆ ژ کامێرایێ تێتە وەرگرتن دا پشتڕاست ببین ئەڤ تو بخۆ یی. تنێ بۆ پاراستنا سەلامەتیا گیانی یا بکارهێنەران تێتە بکارئینان ئەگەر چ حالەتەکێ نەخواستی ڕوو بدەت. کەس نەشێت ڤی وێنەی ببینیت، تنێ بەڕێڤەبەرێ مالپەری، و تنێ د کاتێ پێدڤیدا.",
+"Ev wêne ne wêneyekî asayî ye, rasterast ji kamerayê tê wergirtin da ku piştrast bibe ku ev tu bi xwe yî. Tenê ji bo parastina ewlehiya giyanî ya bikarhêneran tê bikaranîn heke rewşeke nexwestî çêbibe. Kes nikare vî wêneyî bibîne, tenê gerînendeyê malperê, û tenê di dema hewce de."],
+id_open:["کردنەوەی کامێرا","Open camera","فتح الكاميرا","ڤەکرنا کامێرایێ","Kamerayê veke"],
+id_shot:["وێنەگرتن","Capture","التقاط","وێنەگرتن","Wênekirin"],
+id_retake:["دووبارە وێنەگرتن","Retake","إعادة الالتقاط","دووبارە وێنەگرتن","Dîsa wêne bigire"],
+id_confirm:["پەسەندکردن","Confirm","تأكيد","پەسەندکرن","Erêkirin"],
+id_ok:["تۆمارکرا","On file","مسجّلة","تۆمارکری","Tomarkirî"],
+id_needed_toast:["پێویستە وێنەی ڕووخسارت تۆمار بکەیت","Please record your safety face photo first","يرجى تسجيل صورة وجهك أولًا","پێدڤیە وێنەیێ ڕوخسارێ خۆ تۆمار بکەی","Pêşî wêneyê rûyê xwe tomar bike"],
+id_upload_err:["نەتوانرا وێنەکە بنێردرێت، دووبارە هەوڵ بدەرەوە","Couldn't upload the photo, try again","تعذر رفع الصورة، أعد المحاولة","نەشیا وێنە بهێتە هنارتن، دووبارە هەول بدە","Wêne nehat barkirin, dîsa biceribîne"],
+bio_t:["پەنجەمۆر / Face ID","Fingerprint / Face ID","بصمة / Face ID","پەنجەمۆر / Face ID","Tiliya tîp / Face ID"],
+bio_on:["چالاککردنی بۆ ئەم ئامێرە","Enable for this device","تفعيل لهذا الجهاز","چالاککرن بۆ ڤی ئامێری","Ji bo vê amûrê çalak bike"],
+bio_off:["لابردن لەم ئامێرە","Remove from this device","إزالة من هذا الجهاز","لابرن ژ ڤی ئامێری","Ji vê amûrê rake"],
+bio_added:["چالاک کرا بۆ ئەم ئامێرە","Enabled for this device","تم التفعيل لهذا الجهاز","چالاک بوو بۆ ڤی ئامێری","Ji bo vê amûrê hat çalakirin"],
+bio_removed:["لابرا","Removed","تمت الإزالة","هاتە لابرن","Hat rakirin"],
+bio_unsupported:["ئەم ئامێرە/وێبگەڕە پشتگیری ناکات","Not supported on this device/browser","غير مدعوم على هذا الجهاز/المتصفح","ڤی ئامێر/وێبگەڕ پشتگیریێ ناکەت","Li ser vê amûrê/gerokê nayê piştgirîkirin"],
+bio_lock_t:["وێبسایتەکە داخراوە","The app is locked","التطبيق مقفل","مالپەر گرتیە","Sepan girtî ye"],
+bio_lock_s:["بۆ کردنەوە پەنجەمۆر یان Face IDـت پێویستە","Use your fingerprint or Face ID to open it","استخدم بصمتك أو Face ID لفتحه","بۆ ڤەکرنێ پێدڤی ب پەنجەمۆر یان Face IDـا تە هەیە","Ji bo vekirinê tiliya tîp an Face ID'a xwe bikar bîne"],
+bio_unlock:["کردنەوە","Unlock","فتح","ڤەکرن","Vekirin"],
+bio_fallback:["چوونەژوورەوەی ئاسایی","Sign in normally","تسجيل الدخول العادي","چوونا ژوورڤە یا ئاسایی","Têketina asayî"],
+bio_fail:["سەرنەکەوت، دووبارە هەوڵ بدەرەوە","Didn't work, try again","لم تنجح، أعد المحاولة","سەرنەکەفت، دووبارە هەول بدە","Serneket, dîsa biceribîne"],
+tab_cpl:["سکاڵا","Complaint","شكوى","سکاڵا","Gazin"],
+cpl_top:["ئەگەر هەر کێشە یان هەڵسوکەوتێکی ناشیرینت بەرامبەر کرا، لێرە سکاڵا تۆمار بکە؛ بە وێنە یان ڤیدیۆش دەتوانیت بەڵگە زیاد بکەیت. تەنها من ئەم سکاڵایانە دەبینم.","If you faced a problem or bad behavior, file a complaint here; you can attach a photo or video as evidence. Only I can see these complaints.","إذا واجهت مشكلة أو سلوكًا سيئًا، سجّل شكوى هنا؛ يمكنك إرفاق صورة أو فيديو كدليل. أنا فقط من يرى هذه الشكاوى.","ئەگەر چ کێشە یان هەلسوکەوتەکێ خراب بەرامبەرێ تە هاتبوو بکرن، ل ڤێرە گازی تۆمار بکە؛ دشێی وێنە یان ڤیدیۆیێ ژی وەک بەلگە زێدە بکەی. تنێ ئەز ڤان گازیان دبینم.","Heke pirsgirêk an tevgerek xirab li hember te hatibe kirin, li vir gazinê tomar bike; tu dikarî wêne an vîdyoyê jî wekî delîl zêde bikî. Tenê ez van gazinan dibînim."],
+cpl_ph:["سکاڵاکەت لێرە بنووسە...","Write your complaint here…","اكتب شكواك هنا…","گازیا خۆ ل ڤێرە بنڤێسە...","Gazina xwe li vir binivîse…"],
+cpl_sent:["سکاڵاکەت نێردرا، سوپاس ✅","Your complaint was sent ✅","تم إرسال شكواك ✅","گازیا تە هاتە هنارتن ✅","Gazina te hat şandin ✅"],
+cpl_in:["سکاڵا هاتووەکان (تەنها تۆ دەیانبینیت)","Received complaints (only you can see this)","الشكاوى الواردة (أنت فقط ترى هذا)","گازیێن هاتی (تنێ تو دبینی)","Gazinên hatî (tenê tu dibînî)"],
+cpl_none:["هێشتا هیچ سکاڵایەک نەهاتووە","No complaints yet","لا توجد شكاوى بعد","هێشتا چ گازی نەهاتینە","Hê tu gazin nehatine"],
 tab_set:["ڕێکخستنەکان","Settings","الإعدادات","ڕێکخستن","Rêkxistin"],
 ms_loc:["شوێنی ئێستام","My location","موقعي الحالي","جهێ من یێ نوکە","Cihê min yê niha"],
 ms_locating:["دیاریکردنی شوێن...","Locating…","جارٍ تحديد الموقع…","دیارکرنا جهی...","Cih tê diyarkirin…"],
@@ -116,6 +161,9 @@ g_max:["لە کۆمەڵەیەکدا زۆرترین 12 ئەندام دەتوان�
 n_chat_del:["🗑️ {n} پەیوەندییەکەی سڕییەوە","🗑️ {n} deleted the contact with you","🗑️ {n} حذف جهة الاتصال بينكما","🗑️ {n} پەیوەندی ڕەشکر","🗑️ {n} têkilî jêbir"]
 };
 LG.forEach(function(l,i){var o={};Object.keys(S).forEach(function(k){o[k]=S[k][i]});Object.assign(T[l],o)});
+var PHONE_LBL=["ژمارەی تەلەفۆن — دەبێت پشکنرێت، دواتر وەک WhatsApp بۆ هاوڕێی گەشتەکەت دەردەکەوێت","Phone number — must be verified; it's later shown to your matched ride partner as WhatsApp","رقم الهاتف — يجب التحقق منه، ويظهر لاحقًا لشريك رحلتك عبر واتساب","ژمارا تەلەفونێ — پێدڤیە بهێتە پشکنین، پاشی وەک WhatsApp بۆ هاوڕێیێ گەشتا تە دەردکەڤیت","Hejmara telefonê — divê were piştrastkirin, paşê wekî WhatsApp ji bo hevrêziya gerîna te derdikeve"];
+LG.forEach(function(l,i){T[l].phone=PHONE_LBL[i]});
+
 LG.forEach(function(l){if(window.ABOUT&&ABOUT[l])ABOUT[l].warn2=T[l].fbwarn});
 
 /* ---------- helpers ---------- */
@@ -139,6 +187,7 @@ var IC={
  trash:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>',
  group:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.9.3 5 2.6 5 5.8"/></svg>',
  chev:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>',
+ warn:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20L12 3Z"/><path d="M12 10v4M12 17h.01"/></svg>',
  locate:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>',
  user:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M6.5 18c1.2-2.4 3.2-3.5 5.5-3.5s4.3 1.1 5.5 3.5"/></svg>',
  edit:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-6"/><path d="M18.5 2.5a2.1 2.1 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5Z"/></svg>',
@@ -1042,7 +1091,335 @@ document.addEventListener("change",function(e){
 document.addEventListener("visibilitychange",function(){if(!document.hidden)markRead()});
 setInterval(function(){try{showBan();checkRate()}catch(e){}},5000);
 
+
+/* ================= app shell: shortcuts / deep links + install hint for computers ================= */
+var DESK={
+ ckb:"کۆمپیوتەر (Windows / Mac / Linux): لە Chrome یان Edge ئایکۆنی دابەزاندن لە ناونیشانەکە، یان ⋮ ← Install.",
+ en:"Computer (Windows / Mac / Linux): in Chrome or Edge click the install icon in the address bar, or ⋮ → Install.",
+ ar:"الكمبيوتر (Windows / Mac / Linux): في Chrome أو Edge اضغط أيقونة التثبيت في شريط العنوان، أو ⋮ ← Install.",
+ bdn:"کۆمپیوتەر (Windows / Mac / Linux): د Chrome یان Edge دا ئایکۆنا دابەزاندنێ د ناڤنیشانی دا، یان ⋮ ← Install.",
+ bdl:"Komputer (Windows / Mac / Linux): di Chrome an Edge de îkona sazkirinê di navnîşanê de, an jî ⋮ ← Install."};
+LG.forEach(function(l){if(window.ABOUT&&ABOUT[l]&&ABOUT[l].ih&&ABOUT[l].ih.indexOf("Windows")<0)ABOUT[l].ih+="\n"+DESK[l]});
+var TABS=/^(find|offer|req|chats|map|settings)$/;
+function openTab(q){if(q&&TABS.test(q)){state.tab=q;render();window.scrollTo(0,0)}}
+try{
+  var q0=new URLSearchParams(location.search).get("tab");
+  if(q0){openTab(q0);history.replaceState(null,"",location.pathname+location.hash)}      // launched from a home-screen / taskbar shortcut
+  if("launchQueue" in window)launchQueue.setConsumer(function(p){                          // shortcut used while the app is already open
+    try{if(p&&p.targetURL)openTab(new URL(p.targetURL).searchParams.get("tab"))}catch(e){}
+  });
+}catch(e){}
+
 /* make the new tab labels appear, and start if we are already signed in */
+/* ============================================================
+   v2: مەرجی ژمارەی تەلەفۆن پشکنراو (OTP) + وێنەی ڕووخساری سەلامەتی
+   (تەنها بە کامێرا، تەنها بۆ بەڕێوەبەر) + پەنجەمۆر/Face ID بۆ
+   کردنەوەی ئەم ئامێرە + بەشی سکاڵا.
+   تێبینی: شوێنی بەردەوام و بەشی "لێکۆڵینەوە"ی گشتی بۆ خوێندنەوەی
+   نامە و شوێنی هەموو بەکارهێنەران بە ئەرکی تاک کەس دروست نەکراوە،
+   چونکە چاودێریکردنی شاراوەی هەموو بەکارهێنەرانە.
+   ============================================================ */
+
+/* ---------- toE164: هەمان لۆجیکی wa() بۆ گۆڕین بۆ شێوازی نێودەوڵەتی ---------- */
+function toE164(p){var d=String(p||"").replace(/\D/g,"");if(d.indexOf("00")===0)d=d.slice(2);else if(d.charAt(0)==="0")d="964"+d.slice(1);return "+"+d}
+
+/* ---------- loadProfile: دووبارە نووسینەوەی وەشانی بنەڕەتی + 2 خانەی نوێ ---------- */
+window.loadProfile=function(cb){
+  FB.db.collection("users").doc(UID).get().then(function(sn){
+    var d=sn.exists?sn.data():null;
+    if(d){
+      if(d.photo)state.photo=d.photo;if(d.name)state.me=d.name;if(d.age)state.age=d.age;if(d.gender)state.gender=d.gender;
+      if(d.phone)state.phone=d.phone;if(d.addr)state.addr=d.addr;state.addrLL=d.addrLL||null;if(d.addrLoc)state.offerLoc.a=d.addrLoc;
+      state.phoneVerified=!!d.phoneVerified;state.idPhoto=!!d.idPhoto;
+    }else if(!state.me&&FB.auth.currentUser&&FB.auth.currentUser.displayName)state.me=FB.auth.currentUser.displayName;
+    cb();
+  }).catch(function(){cb()});
+};
+
+/* ================= OTP: پشکنینی ژمارەی تەلەفۆن ================= */
+var OTP={sent:false,busy:false,sec:0,timer:null,confirmation:null,phoneSent:""};
+function otpReset(){OTP.sent=false;OTP.busy=false;OTP.sec=0;clearInterval(OTP.timer);OTP.confirmation=null;OTP.phoneSent=""}
+function ensureRecaptcha(){
+  if(window.__hrRecaptcha)return window.__hrRecaptcha;
+  var el=document.createElement("div");el.id="hrRecaptcha";el.style.cssText="position:fixed;bottom:-200px;left:-200px;width:1px;height:1px;overflow:hidden";document.body.appendChild(el);
+  window.__hrRecaptcha=new firebase.auth.RecaptchaVerifier(el,{size:"invisible"},FB.auth);
+  return window.__hrRecaptcha;
+}
+function otpErr(e){
+  var c=(e&&e.code)||"";
+  if(c==="auth/invalid-phone-number")return t("otp_err_phone");
+  if(c==="auth/too-many-requests"||c==="auth/quota-exceeded")return t("otp_err_many");
+  if(c==="auth/credential-already-in-use"||c==="auth/provider-already-linked"||c==="auth/account-exists-with-different-credential")return t("otp_err_used");
+  if(c==="auth/invalid-verification-code")return t("otp_err_code");
+  if(c==="auth/network-request-failed")return t("au_e_net");
+  if(c==="auth/operation-not-allowed")return t("au_e_off");
+  return t("otp_err_other")+(c?" ("+c+")":"");
+}
+function otpCooldown(s){
+  OTP.sec=s;clearInterval(OTP.timer);
+  OTP.timer=setInterval(function(){
+    OTP.sec--;var e=$("otpresend");
+    if(e)e.textContent=OTP.sec>0?t("otp_wait",{s:OTP.sec}):t("otp_resend");
+    if(e)e.disabled=OTP.sec>0;
+    if(OTP.sec<=0)clearInterval(OTP.timer);
+  },1000);
+}
+function otpSend(){
+  if(OTP.busy||OTP.sec>0||!cloud)return;
+  var raw=(($("ph")||{}).value||"").trim(),e164=toE164(raw);
+  if(!/^\+\d{10,15}$/.test(e164)){toast(t("otp_err_phone"));return}
+  OTP.busy=true;pfExtraPaint();
+  var v;try{v=ensureRecaptcha()}catch(e){OTP.busy=false;toast(t("otp_err_other"));pfExtraPaint();return}
+  var u=FB.auth.currentUser;
+  (u&&u.linkWithPhoneNumber?u.linkWithPhoneNumber(e164,v):FB.auth.signInWithPhoneNumber(e164,v)).then(function(c){
+    OTP.confirmation=c;OTP.sent=true;OTP.busy=false;OTP.phoneSent=raw;otpCooldown(60);pfExtraPaint();
+  },function(e){
+    OTP.busy=false;try{v.clear()}catch(x){}window.__hrRecaptcha=null;
+    toast(otpErr(e),4000);pfExtraPaint();
+  });
+}
+function otpVerify(){
+  if(!OTP.confirmation||OTP.busy)return;
+  var code=(($("otpcode")||{}).value||"").trim();
+  if(!/^\d{6}$/.test(code)){toast(t("otp_err_code"));return}
+  OTP.busy=true;pfExtraPaint();
+  OTP.confirmation.confirm(code).then(function(){
+    state.phone=OTP.phoneSent;state.phoneVerified=true;OTP.busy=false;otpReset();
+    save();if(cloudOK())FB.db.collection("users").doc(UID).set({phone:state.phone,phoneVerified:true},{merge:true}).catch(function(){});
+    toast(t("otp_ok"),2500);pfExtraPaint();
+  },function(e){OTP.busy=false;toast(otpErr(e),4000);pfExtraPaint()});
+}
+function otpChange(){state.phoneVerified=false;otpReset();pfExtraPaint()}
+
+/* ================= وێنەی ڕووخساری سەلامەتی: تەنها بە کامێرا ================= */
+var IDCAP={stream:null,shot:null,busy:false};
+function idOpen(){
+  if(IDCAP.stream||$("idbg"))return;
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){toast(t("ch_nocall"));return}
+  var o=document.createElement("div");o.className="tmbg idbg";o.id="idbg";
+  o.innerHTML='<div class="tmbox idbox"><div class="tmico">🪪</div><h2>'+esc(t("id_t"))+'</h2><p class="maphint idnotice">'+esc(t("id_notice"))+'</p><div class="idcamwrap"><video id="idvid" autoplay playsinline muted></video><canvas id="idcv" class="hide"></canvas></div><div class="idbtns" id="idbtns"></div></div>';
+  document.body.appendChild(o);
+  idPaintBtns();
+  getMedia("v").then(function(st){
+    if(!$("idbg")){st.getTracks().forEach(function(tr){tr.stop()});return}
+    IDCAP.stream=st;var v=$("idvid");if(v){v.srcObject=st;try{var p=v.play();if(p&&p.catch)p.catch(function(){})}catch(e){}}
+  },function(e){mediaErr(e);idClose()});
+}
+function idClose(){
+  if(IDCAP.stream){try{IDCAP.stream.getTracks().forEach(function(tr){tr.stop()})}catch(e){}}
+  IDCAP={stream:null,shot:null,busy:false};
+  var o=$("idbg");if(o)o.remove();
+}
+function idPaintBtns(){
+  var b=$("idbtns");if(!b)return;
+  if(IDCAP.shot)b.innerHTML='<button type="button" class="btn sec" id="idretake">↺ '+esc(t("id_retake"))+'</button><button type="button" class="btn" id="idconfirm"'+(IDCAP.busy?" disabled":"")+'>✅ '+esc(t("id_confirm"))+'</button>';
+  else b.innerHTML='<button type="button" class="btn" id="idshot">📸 '+esc(t("id_shot"))+'</button><button type="button" class="btn sec" id="idcancel">✖ '+esc(t("cf_no"))+'</button>';
+}
+function idShoot(){
+  var v=$("idvid");if(!v||!v.videoWidth)return;
+  var c=$("idcv");c.width=v.videoWidth;c.height=v.videoHeight;
+  c.getContext("2d").drawImage(v,0,0);
+  IDCAP.shot=c.toDataURL("image/jpeg",.85);
+  v.style.display="none";c.classList.remove("hide");
+  idPaintBtns();
+}
+function idRetake(){IDCAP.shot=null;var v=$("idvid"),c=$("idcv");if(v)v.style.display="";if(c)c.classList.add("hide");idPaintBtns()}
+function idConfirm(){
+  if(!IDCAP.shot||IDCAP.busy||!cloudOK())return;
+  IDCAP.busy=true;idPaintBtns();
+  fetch(IDCAP.shot).then(function(r){return r.blob()}).then(function(blob){
+    if(!FB.st)return Promise.reject(new Error("no-storage"));
+    return FB.st.ref("verify/"+UID+".jpg").put(blob,{contentType:"image/jpeg"});
+  }).then(function(){
+    return FB.db.collection("users").doc(UID).set({idPhoto:true,idPhotoAt:Date.now()},{merge:true});
+  }).then(function(){
+    state.idPhoto=true;idClose();toast(t("id_ok"),2500);pfExtraPaint();
+  }).catch(function(){IDCAP.busy=false;idPaintBtns();toast(t("id_upload_err"),4000)});
+}
+
+/* ================= profile gate: ژمارە پشکنراو + وێنەی سەلامەتی مەرجن ================= */
+function pfPhoneBlock(){
+  var h='<label for="ph">📱 '+t("phone")+'</label>';
+  if(state.phoneVerified){
+    return h+'<div class="otpdone"><input id="ph" type="tel" value="'+esc(state.phone)+'" disabled><span class="okchip">✅</span></div><button type="button" class="btn sec" id="otpchange" style="width:100%">'+esc(t("otp_change"))+'</button>';
+  }
+  h+='<div class="otprow"><input id="ph" type="tel" inputmode="tel" value="'+esc(state.phone)+'" placeholder="07501234567"'+(OTP.sent?" disabled":"")+'>'+(OTP.sent?"":'<button type="button" class="btn" id="otpsend"'+(OTP.busy?" disabled":"")+'>'+(OTP.busy?"⏳":esc(t("otp_send")))+"</button>")+"</div>";
+  if(OTP.sent){
+    var otpParts=String(T[lang]&&T[lang].otp_sent||T.ckb.otp_sent).split("{p}");
+  h+='<p class="maphint">'+esc(otpParts[0])+'<bdi dir="ltr">'+esc(OTP.phoneSent)+'</bdi>'+esc(otpParts[1]||"")+'</p><div class="otprow"><input id="otpcode" type="tel" inputmode="numeric" maxlength="6" placeholder="'+esc(t("otp_ph"))+'"><button type="button" class="btn" id="otpverify"'+(OTP.busy?" disabled":"")+'>'+(OTP.busy?"⏳":esc(t("otp_verify")))+"</button></div>";
+    h+='<button type="button" class="aulink" id="otpresend"'+(OTP.sec>0?" disabled":"")+'>'+(OTP.sec>0?esc(t("otp_wait",{s:OTP.sec})):esc(t("otp_resend")))+"</button>";
+  }
+  return h;
+}
+function pfIdBlock(){
+  var h='<label>🪪 '+t("id_t")+'</label>';
+  if(state.idPhoto)return h+'<div class="idrow ok"><span>✅ '+esc(t("id_ok"))+'</span></div>';
+  return h+'<button type="button" class="btn sec" id="idgo" style="width:100%">📷 '+esc(t("id_open"))+'</button><p class="maphint idnotice">'+esc(t("id_notice"))+'</p>';
+}
+function pfExtra(){return '<div id="pfextra">'+pfPhoneBlock()+pfIdBlock()+"</div>"}
+function pfExtraPaint(){var e=$("pfextra");if(e)e.outerHTML=pfExtra()}
+window.profFields=function(){return profBlock()+pfExtra()};
+window.profDone=function(){return profOK()&&(!cloud||(!!state.phoneVerified&&!!state.idPhoto))};
+window.profCheck=function(){
+  if(!profOK()){toast(t("toast_prof"));return false}
+  if(cloud&&!state.phoneVerified){toast(t("otp_required_toast"));return false}
+  if(cloud&&!state.idPhoto){toast(t("id_needed_toast"));return false}
+  return true;
+};
+
+/* ================= پەنجەمۆر / Face ID: کردنەوەی ئەم ئامێرە ================= */
+function bioAvailable(){return !!(window.PublicKeyCredential&&navigator.credentials&&navigator.credentials.create&&navigator.credentials.get)}
+function bioPlatformCheck(){return (window.PublicKeyCredential&&PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable)?PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable():Promise.resolve(false)}
+function b64u(buf){var b="";new Uint8Array(buf).forEach(function(x){b+=String.fromCharCode(x)});return btoa(b).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function b64uToBuf(s){s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";var bin=atob(s),a=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return a.buffer}
+function rndChallenge(){var a=new Uint8Array(32);(window.crypto||window.msCrypto).getRandomValues(a);return a}
+function deviceKey(){return "hw_bio_"+UID}
+function bioHas(){return !!lsGet(deviceKey())}
+function bioPaint(){var e=$("biopanel");if(e)e.outerHTML=bioPanel()}
+function bioPanel(){
+  var sup=bioAvailable(),on=bioHas();
+  var h='<div class="panel" id="biopanel"><label>🔐 '+esc(t("bio_t"))+'</label>';
+  if(!sup)h+='<p class="maphint">'+esc(t("bio_unsupported"))+"</p>";
+  else if(on)h+='<p class="maphint">✅ '+esc(t("bio_added"))+'</p><button type="button" class="btn no" id="biooff" style="width:100%">'+esc(t("bio_off"))+"</button>";
+  else h+='<button type="button" class="btn sec" id="bioon" style="width:100%">'+esc(t("bio_on"))+"</button>";
+  return h+"</div>";
+}
+function bioEnable(){
+  if(!bioAvailable()||!cloudOK()){toast(t("bio_unsupported"));return}
+  bioPlatformCheck().then(function(ok){
+    if(!ok){toast(t("bio_unsupported"));return}
+    navigator.credentials.create({publicKey:{
+      challenge:rndChallenge(),
+      rp:{name:"هاوڕێگە"},
+      user:{id:new TextEncoder().encode(UID),name:UEMAIL||UID,displayName:myName()},
+      pubKeyCredParams:[{type:"public-key",alg:-7},{type:"public-key",alg:-257}],
+      authenticatorSelection:{authenticatorAttachment:"platform",userVerification:"required",residentKey:"preferred"},
+      timeout:15000
+    }}).then(function(cred){
+      var id=b64u(cred.rawId);lsSet(deviceKey(),id);
+      FB.db.collection("users").doc(UID).collection("webauthn").doc(id.slice(0,28)).set({id:id,addedAt:Date.now(),ua:(navigator.userAgent||"").slice(0,120)}).catch(function(){});
+      bioPaint();toast(t("bio_added"),2500);
+    },function(e){toast(t("bio_fail")+(e&&e.name?" ("+e.name+")":""),4000)});
+  });
+}
+function bioDisable(){
+  var id=lsGet(deviceKey());
+  try{localStorage.removeItem(deviceKey())}catch(e){}
+  if(id&&cloudOK())FB.db.collection("users").doc(UID).collection("webauthn").doc(id.slice(0,28)).delete().catch(function(){});
+  bioPaint();toast(t("bio_removed"),2000);
+}
+function bioLockNeeded(){return !!UID&&bioHas()&&!sessionStorage.getItem("hw_unlocked_"+UID)}
+function bioTryUnlock(){
+  var id=lsGet(deviceKey());if(!id)return;
+  var btn=$("blunlock");if(btn)btn.disabled=true;
+  navigator.credentials.get({publicKey:{challenge:rndChallenge(),allowCredentials:[{id:b64uToBuf(id),type:"public-key"}],userVerification:"required",timeout:15000}}).then(function(){
+    sessionStorage.setItem("hw_unlocked_"+UID,"1");var b=$("blbg");if(b)b.remove();
+  },function(){if(btn)btn.disabled=false;toast(t("bio_fail"),3000)});
+}
+function bioLockShow(){
+  if($("blbg"))return;
+  var o=document.createElement("div");o.id="blbg";o.className="tmbg blbg";
+  o.innerHTML='<div class="tmbox" style="text-align:center"><div class="tmico">🔒</div><h2>'+esc(t("bio_lock_t"))+'</h2><p class="maphint">'+esc(t("bio_lock_s"))+'</p><button type="button" class="btn" id="blunlock" style="width:100%">🔓 '+esc(t("bio_unlock"))+'</button><button type="button" class="btn sec" id="blfallback" style="width:100%;margin-top:8px">'+esc(t("bio_fallback"))+"</button></div>";
+  document.body.appendChild(o);
+  bioTryUnlock();
+}
+
+/* ================= سکاڵا (تەنها بەڕێوەبەر دەیبینێت) ================= */
+var CPL={img:null,vid:null,busy:false},CPLL=[];
+function cplReset(){CPL={img:null,vid:null,busy:false}}
+function cplAttHtml(){
+  var h="";
+  if(CPL.img)h+='<div class="cplprev"><img src="'+CPL.img+'" alt=""><button type="button" class="cplx" data-cplrm="img" aria-label="✖">✖</button></div>';
+  if(CPL.vid)h+='<div class="cplprev cplvidprev"><span>🎬 '+esc(CPL.vid.name||t("ch_vid"))+'</span><button type="button" class="cplx" data-cplrm="vid" aria-label="✖">✖</button></div>';
+  return h;
+}
+function cplAttPaint(){var e=$("cplatt");if(e)e.innerHTML=cplAttHtml()}
+function cplItems(){
+  if(!CPLL.length)return '<div class="empty">'+esc(t("cpl_none"))+"</div>";
+  return CPLL.map(function(x){
+    return '<div class="panel fbitem"><div class="fbmeta"><b>'+esc(x.name||"—")+'</b><small dir="ltr">'+esc(x.email||"")+'</small><small>'+fdate(x.ts||0)+"</small></div><p>"+esc(x.text||"")+"</p>"+(x.img?'<img class="cplimg" data-lb="1" alt="" src="'+x.img+'">':"")+(x.vid?'<video controls playsinline preload="metadata" src="'+esc(x.vid)+'"></video>':"")+'<button type="button" class="btn no" data-cpldel="'+esc(x.id)+'">🗑 '+esc(t("del_btn"))+"</button></div>";
+  }).join("");
+}
+function viewComplaint(){
+  if(GUEST)return guestWall();
+  var on=cloudOK();
+  var h='<h2>🚨 '+esc(t("tab_cpl"))+'</h2><div class="panel fbp"><p class="fbtop">'+esc(t("cpl_top"))+'</p><textarea id="cpltxt" rows="5" maxlength="2000" placeholder="'+esc(t("cpl_ph"))+'"></textarea><div class="cplatt" id="cplatt">'+cplAttHtml()+'</div><div class="cplrow"><button type="button" class="btn sec" id="cplimg">🖼 '+esc(t("ch_img"))+'</button><button type="button" class="btn sec" id="cplvid">🎬 '+esc(t("ch_vid"))+'</button></div><input type="file" id="cplfi" accept="image/*" hidden><input type="file" id="cplfv" accept="video/*" hidden><button type="button" class="btn" id="cplsend" style="width:100%;margin-top:12px"'+(on?"":" disabled")+'>📨 '+esc(t("rq_send"))+"</button></div>";
+  if(!on)h+='<div class="empty">'+esc(t("off_need"))+"</div>";
+  if(isAdmin())h+='<h3 class="fbh">'+esc(t("cpl_in"))+'</h3><div id="cplin">'+cplItems()+"</div>";
+  return h;
+}
+function cplSend(){
+  var ta=$("cpltxt");if(!ta||!cloudOK()||CPL.busy)return;
+  var tx=ta.value.trim();if(!tx){toast(t("fb_empty"));return}
+  CPL.busy=true;var btn=$("cplsend");if(btn)btn.disabled=true;
+  var payload={uid:UID,name:myName(),email:UEMAIL||"",text:tx.slice(0,2000),ts:Date.now(),lang:lang};
+  var vidStep=Promise.resolve();
+  if(CPL.img)payload.img=CPL.img;
+  if(CPL.vid&&FB.st){
+    var ext=/mp4|quicktime|mov/i.test(CPL.vid.type)?"mp4":"webm",ref=FB.st.ref("complaints/"+UID+"/"+Date.now()+"."+ext);
+    vidStep=ref.put(CPL.vid,{contentType:CPL.vid.type||"video/mp4"}).then(function(){return ref.getDownloadURL()}).then(function(u){payload.vid=u});
+  }
+  vidStep.then(function(){return FB.db.collection("complaints").add(payload)}).then(function(){
+    ta.value="";cplReset();cplAttPaint();CPL.busy=false;if(btn)btn.disabled=false;toast(t("cpl_sent"),3000);
+  }).catch(function(e){CPL.busy=false;if(btn)btn.disabled=false;fail(e)});
+}
+
+/* ================= wiring: v2 ================= */
+viewSettings=function(){
+  var rows=[["me",IC.user,t("tab_me")],["cpl",IC.warn,t("tab_cpl")],["fb",IC.edit,t("tab_fb")],["about",IC.info,String(t("tab_about")).replace(/\s+/g," ")]];
+  var h='<h2>⚙️ '+esc(t("tab_set"))+"</h2>"+thPanel()+bioPanel()+'<div class="setlist">';
+  rows.forEach(function(r){h+='<button type="button" class="setrow" data-setgo="'+r[0]+'"><span class="seti">'+r[1]+'</span><b>'+esc(r[2])+'</b><span class="chev">'+IC.chev+"</span></button>"});
+  return h+"</div>";
+};
+window.viewSettings=viewSettings;
+window.navTab=function(){var x=state.tab;return x==="me"||x==="fb"||x==="about"||x==="cpl"?"settings":x};
+var _ss2=window.startSync;
+window.startSync=function(){_ss2.apply(this,arguments);try{if(bioLockNeeded())bioLockShow()}catch(e){}};
+var _ps2=plusStart;
+plusStart=function(){
+  _ps2.apply(this,arguments);
+  if(isAdmin())unsubs2.push(FB.db.collection("complaints").orderBy("ts","desc").limit(100).onSnapshot(function(sn){
+    CPLL=sn.docs.map(function(d){var x=d.data();x.id=d.id;return x});
+    var e=$("cplin");if(e&&state.tab==="cpl")e.innerHTML=cplItems();
+  },permOnce));
+};
+
+document.addEventListener("click",function(e){
+  var b=e.target.closest&&e.target.closest("button");if(!b)return;var d=b.dataset,id=b.id;
+  if(id==="otpsend"){otpSend();return}
+  if(id==="otpverify"){otpVerify();return}
+  if(id==="otpchange"){otpChange();return}
+  if(id==="idgo"){idOpen();return}
+  if(id==="idshot"){idShoot();return}
+  if(id==="idretake"){idRetake();return}
+  if(id==="idconfirm"){idConfirm();return}
+  if(id==="idcancel"){idClose();return}
+  if(id==="bioon"){bioEnable();return}
+  if(id==="biooff"){bioDisable();return}
+  if(id==="blunlock"){bioTryUnlock();return}
+  if(id==="blfallback"){var bb=$("blbg");if(bb)bb.remove();try{sessionStorage.removeItem("hw_unlocked_"+UID)}catch(e2){}FB.auth.signOut();return}
+  if(id==="cplimg"){var fi=$("cplfi");if(fi)fi.click();return}
+  if(id==="cplvid"){var fv=$("cplfv");if(fv)fv.click();return}
+  if(id==="cplsend"){cplSend();return}
+  if(d.cplrm==="img"){CPL.img=null;cplAttPaint();return}
+  if(d.cplrm==="vid"){CPL.vid=null;cplAttPaint();return}
+  if(d.cpldel){
+    var cid=d.cpldel,row=CPLL.find(function(x){return x.id===cid});
+    FB.db.collection("complaints").doc(cid).delete().then(function(){
+      if(row&&row.vid&&FB.st){try{FB.st.refFromURL(row.vid).delete().catch(function(){})}catch(e3){}}
+    }).catch(fail);
+    return;
+  }
+});
+document.addEventListener("change",function(e){
+  var f=e.target.files&&e.target.files[0];if(!f)return;
+  if(e.target.id==="cplfi"){e.target.value="";loadPic(f).then(function(src){CPL.img=shrink(src,1024,.65);cplAttPaint()}).catch(function(){toast(t("ch_imgerr"),3500)})}
+  else if(e.target.id==="cplfv"){e.target.value="";if(f.size>25*1048576){toast(t("ch_bigv"),3500);return}CPL.vid=f;cplAttPaint()}
+});
+
+window.viewComplaint=viewComplaint;
+if(cloudOK()&&bioLockNeeded())bioLockShow();
+
 try{applyLang()}catch(e){}
 if(cloudOK()){try{plusStart()}catch(e){}}
 })();

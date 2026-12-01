@@ -170,3 +170,46 @@ button.gnrow{cursor:pointer}
 
 /* the confirm sheet must open ABOVE the chat page (delete message / leave group) */
 #cfbg{z-index:175}
+
+/* computers: keep the chat in a centred column instead of stretching across the whole window */
+@media (min-width:900px){
+  .chbg{align-items:center}
+  .chbg>.chtop,.chbg>.chmsgs,.chbg>.chbar,.chbg>.gjoinbar{width:100%;max-width:760px}
+  .chbg>.chtop,.chbg>.chmsgs,.chbg>.chbar{border-inline:1px solid var(--line)}
+  .gcgrid{max-width:1100px;margin:0 auto;width:100%}
+}
+
+/* phone OTP + safety selfie (first-run dialog & Account page) */
+.phopt{display:none}
+.otprow{display:flex;gap:8px;align-items:stretch}
+.otprow input{flex:1;min-width:0}
+.otprow .btn{flex:none;padding:0 16px;font-size:.85rem}
+.otpdone{display:flex;align-items:center;gap:8px}
+.otpdone input{flex:1;opacity:.75}
+.okchip{flex:none;width:34px;height:34px;border-radius:50%;background:rgba(34,197,94,.18);color:var(--ok, #22c55e);display:grid;place-items:center;font-size:1rem}
+.aulink{background:none;border:0;color:var(--accent);font:inherit;font-size:.82rem;padding:6px 2px;cursor:pointer}
+.aulink:disabled{opacity:.5;cursor:default}
+.idrow.ok{display:flex;align-items:center;gap:8px;padding:10px;border-radius:14px;border:1px solid rgba(34,197,94,.4);background:rgba(34,197,94,.1);font-weight:700}
+.idnotice{font-size:.78rem;line-height:1.8;opacity:.85;margin-top:6px}
+
+/* camera-only safety capture modal */
+.idbg{z-index:165}
+.idbox{max-width:420px}
+.idcamwrap{position:relative;width:100%;aspect-ratio:3/4;border-radius:16px;overflow:hidden;background:#000;margin:10px 0}
+.idcamwrap video,.idcamwrap canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.idbtns{display:flex;gap:10px}
+.idbtns .btn{flex:1}
+
+/* fingerprint / Face ID lock screen */
+.blbg{z-index:210}
+
+/* complaint attachments */
+.cplrow{display:flex;gap:10px;margin-top:10px}
+.cplrow .btn{flex:1}
+.cplatt:empty{display:none}
+.cplprev{position:relative;display:inline-flex;align-items:center;margin:8px 6px 0 0;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--glass)}
+.cplprev img{max-width:120px;max-height:90px;display:block}
+.cplprev.cplvidprev{padding:10px 34px 10px 12px;font-size:.85rem}
+.cplx{position:absolute;top:2px;inset-inline-end:2px;width:22px;height:22px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;display:grid;place-items:center;padding:0;cursor:pointer}
+.cplimg{max-width:100%;max-height:300px;border-radius:12px;display:block;margin:8px 0;cursor:zoom-in}
+.fbitem video{max-width:100%;max-height:300px;border-radius:12px;display:block;margin:8px 0}
