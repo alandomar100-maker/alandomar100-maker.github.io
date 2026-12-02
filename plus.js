@@ -86,6 +86,7 @@ otp_err_code:["کۆدەکە هەڵەیە","That code is wrong","الرمز غي�
 otp_err_many:["هەوڵدانی زۆر درا، دواتر هەوڵ بدەرەوە","Too many attempts, try again later","محاولات كثيرة، أعد المحاولة لاحقًا","گەلەک هەولدان هاتنە دان، پاشی دووبارە هەول بدە","Gelek hewldan hatin dayîn, paşê dîsa biceribîne"],
 otp_err_used:["ئەم ژمارەیە پێشتر بۆ هەژمارێکی تر بەکارهاتووە","This number is already linked to another account","هذا الرقم مرتبط بحساب آخر","ئەڤ ژمارە بەری بۆ هەژمارەکا دی هاتیە بکارئینان","Ev hejmar berê ji bo hesabekî din hatiye bikaranîn"],
 otp_err_other:["هەڵەیەک ڕوویدا، دووبارە هەوڵ بدەرەوە","Something went wrong, try again","حدث خطأ، أعد المحاولة","هەلەیەک ڕویدا، دووبارە هەول بدە","Tiştek çewt çû, dîsa biceribîne"],
+otp_err_domain:["ناتوانرێت ژمارە بپشکنرێت لەم دۆمەینە. دەبێت دۆمەینی ئەم وێبسایتە لە Firebase Console ← Authentication ← Settings ← Authorized domains زیاد بکرێت.","Phone numbers can't be verified from this domain yet. The site's domain needs to be added in Firebase Console ← Authentication ← Settings ← Authorized domains.","لا يمكن التحقق من الأرقام من هذا النطاق بعد. يجب إضافة نطاق الموقع في Firebase Console ← Authentication ← Settings ← Authorized domains.","نەشێت ژمارە ژ ڤی دۆمەینی هێتە پشکنین. پێدڤیە دۆمەینێ ڤی مالپەری د Firebase Console ← Authentication ← Settings ← Authorized domains دا هێتە زێدەکرن.","Hejmar hêj ji vê domainê nayê piştrastkirin. Divê domaina vê malperê di Firebase Console ← Authentication ← Settings ← Authorized domains de were zêdekirin."],
 otp_required_toast:["سەرەتا ژمارەی تەلەفۆنەکەت پشکنە","Please verify your phone number first","يرجى التحقق من رقم هاتفك أولًا","ب دەستپێکێ ژمارا تەلەفونا خۆ پشکنە","Pêşî hejmara telefona xwe piştrast bike"],
 id_t:["وێنەی ڕووخسار بۆ سەلامەتی","Safety face photo","صورة الوجه للسلامة","وێنەیێ ڕوخسارێ بۆ سەلامەتیێ","Wêneyê rû ji bo ewlehiyê"],
 id_notice:[
@@ -124,6 +125,7 @@ ms_locating:["دیاریکردنی شوێن...","Locating…","جارٍ تحدي
 loc_denied:["ڕێگەپێدان بە شوێن (GPS) نەدرا. لە ڕێکخستنەکانی وێبگەڕەکەت چالاکی بکە","Location permission was denied. Allow it in your browser settings","تم رفض إذن الموقع. اسمح به من إعدادات المتصفح","ڕێپێدان بۆ جهی (GPS) نەهاتە دان. ل ڕێکخستنێن وێبگەڕێ چالاک بکە","Destûra cihê (GPS) nehat dayîn. Di mîhengên gerokê de çalak bike"],
 loc_fail:["نەتوانرا شوێنەکەت دیاری بکرێت، دووبارە هەوڵ بدەرەوە","Couldn't get your location, please try again","تعذر تحديد موقعك، حاول مرة أخرى","نەشیا جهێ تە دیار بکەت، دووبارە هەول بدە","Cihê te nehat diyarkirin, dîsa biceribîne"],
 ch_pt:["ڕێگەپێدان بە مایک/کامێرا نییە","Microphone/camera access is blocked","الوصول إلى الميكروفون/الكاميرا محظور","ڕێپێدان بۆ مایک/کامێرایێ نینە","Destûra mîkrofon/kamerayê tune"],
+id_pt:["ڕێگەپێدان بە کامێرا نییە","Camera access is blocked","الوصول إلى الكاميرا محظور","ڕێپێدان بۆ کامێرایێ نینە","Destûra kamerayê tune"],
 ch_ph_i:["ئایفۆن: وێبسایتەکە لە Safari بکەرەوە (نەک لە ناو Telegram، Instagram یان Facebook)، پاشان:","iPhone: open the site in Safari (not inside Telegram, Instagram or Facebook), then:","آيفون: افتح الموقع في Safari (وليس داخل Telegram أو Instagram أو Facebook)، ثم:","ئایفۆن: مالپەرێ د Safari دا ڤەکە (نە د ناڤ Telegram، Instagram یان Facebook دا)، پاشی:","iPhone: malperê di Safari de veke (ne di nav Telegram, Instagram an Facebook de), paşê:"],
 ch_ph_a:["ئەندرۆید:","Android:","أندرويد:","ئەندرۆید:","Android:"],
 ch_ph_end:["پاشان پەڕەکە نوێ بکەرەوە و دووبارە هەوڵ بدە.","Then reload the page and try again.","ثم أعد تحميل الصفحة وحاول مرة أخرى.","پاشی لاپەڕێ نوی بکە و دووبارە هەول بدە.","Paşê rûpelê nû bike û dîsa biceribîne."],
@@ -551,15 +553,15 @@ function lightbox(src){
 var CALL=null,INC=null,callU=null,AC=null,ringT=null;
 var UA=navigator.userAgent||"",IOS=/iP(hone|ad|od)/.test(UA)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 function inAppBrowser(){return /FBAN|FBAV|Instagram|Snapchat|Line\/|Viber|MicroMessenger|TikTok|Telegram/i.test(UA)||(IOS&&!/Safari\//.test(UA)&&!navigator.standalone)}
-function permHelp(name){
+function permHelp(name,camOnly){
   var o=$("hpbg");if(o)o.remove();
   o=document.createElement("div");o.className="tmbg hpbg";o.id="hpbg";
-  o.innerHTML='<div class="tmbox"><div class="tmico">🎙️</div><h2>'+esc(t("ch_pt"))+'</h2>'+(inAppBrowser()?'<p class="maphint hpnote">'+esc(t("ch_inapp"))+'</p>':'')+'<p class="maphint hptxt">'+esc(t("ch_ph_i"))+'</p><div class="hpath" dir="ltr">aA → Website Settings → Microphone / Camera → Allow</div><div class="hpath" dir="ltr">Settings → Safari → Camera / Microphone → Ask / Allow</div><p class="maphint hptxt">'+esc(t("ch_ph_a"))+'</p><div class="hpath" dir="ltr">Chrome → ⋮ → Settings → Site settings → Microphone / Camera → Allow</div><p class="maphint hptxt">'+esc(t("ch_ph_end"))+'</p>'+(name?'<p class="hpcode" dir="ltr">'+esc(name)+'</p>':'')+'<button type="button" class="btn" id="hpok" style="width:100%">OK</button></div>';
+  o.innerHTML='<div class="tmbox"><div class="tmico">'+(camOnly?'📷':'🎙️')+'</div><h2>'+esc(t(camOnly?'id_pt':'ch_pt'))+'</h2>'+(inAppBrowser()?'<p class="maphint hpnote">'+esc(t("ch_inapp"))+'</p>':'')+'<p class="maphint hptxt">'+esc(t("ch_ph_i"))+'</p><div class="hpath" dir="ltr">aA → Website Settings → Microphone / Camera → Allow</div><div class="hpath" dir="ltr">Settings → Safari → Camera / Microphone → Ask / Allow</div><p class="maphint hptxt">'+esc(t("ch_ph_a"))+'</p><div class="hpath" dir="ltr">Chrome → ⋮ → Settings → Site settings → Microphone / Camera → Allow</div><p class="maphint hptxt">'+esc(t("ch_ph_end"))+'</p>'+(name?'<p class="hpcode" dir="ltr">'+esc(name)+'</p>':'')+'<button type="button" class="btn" id="hpok" style="width:100%">OK</button></div>';
   document.body.appendChild(o);
 }
-function mediaErr(e){
+function mediaErr(e,camOnly){
   var n=(e&&e.name)||"";
-  if(n==="NotAllowedError"||n==="SecurityError"||n==="PermissionDeniedError"){permHelp(n);return}
+  if(n==="NotAllowedError"||n==="SecurityError"||n==="PermissionDeniedError"){permHelp(n,camOnly);return}
   if(n==="NotFoundError"||n==="DevicesNotFoundError"||n==="OverconstrainedError"){toast(t("ch_nodev"),4000);return}
   if(n==="NotReadableError"||n==="TrackStartError"||n==="AbortError"){toast(t("ch_inuse"),4000);return}
   toast(t("ch_noperm")+(n?" ("+n+")":""),4500);
@@ -1153,6 +1155,7 @@ function otpErr(e){
   if(c==="auth/invalid-verification-code")return t("otp_err_code");
   if(c==="auth/network-request-failed")return t("au_e_net");
   if(c==="auth/operation-not-allowed")return t("au_e_off");
+  if(c==="auth/captcha-check-failed"||c==="auth/invalid-app-credential"||c==="auth/app-not-authorized"||c==="auth/unauthorized-domain"||c==="auth/missing-app-credential")return t("otp_err_domain");
   return t("otp_err_other")+(c?" ("+c+")":"");
 }
 function otpCooldown(s){
@@ -1169,7 +1172,7 @@ function otpSend(){
   var raw=(($("ph")||{}).value||"").trim(),e164=toE164(raw);
   if(!/^\+\d{10,15}$/.test(e164)){toast(t("otp_err_phone"));return}
   OTP.busy=true;pfExtraPaint();
-  var v;try{v=ensureRecaptcha()}catch(e){OTP.busy=false;toast(t("otp_err_other"));pfExtraPaint();return}
+  var v;try{v=ensureRecaptcha()}catch(e){OTP.busy=false;toast(t("otp_err_other")+" ("+((e&&e.message)||e)+")",5000);pfExtraPaint();return}
   var u=FB.auth.currentUser;
   (u&&u.linkWithPhoneNumber?u.linkWithPhoneNumber(e164,v):FB.auth.signInWithPhoneNumber(e164,v)).then(function(c){
     OTP.confirmation=c;OTP.sent=true;OTP.busy=false;OTP.phoneSent=raw;otpCooldown(60);pfExtraPaint();
@@ -1193,6 +1196,13 @@ function otpChange(){state.phoneVerified=false;otpReset();pfExtraPaint()}
 
 /* ================= وێنەی ڕووخساری سەلامەتی: تەنها بە کامێرا ================= */
 var IDCAP={stream:null,shot:null,busy:false};
+function getCameraOnly(){
+  var md=navigator.mediaDevices,want={video:{facingMode:"user",width:{ideal:640},height:{ideal:480}}};
+  return md.getUserMedia(want).catch(function(e){
+    if(e&&(e.name==="OverconstrainedError"||e.name==="TypeError"))return md.getUserMedia({video:true});
+    throw e;
+  });
+}
 function idOpen(){
   if(IDCAP.stream||$("idbg"))return;
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){toast(t("ch_nocall"));return}
@@ -1200,10 +1210,10 @@ function idOpen(){
   o.innerHTML='<div class="tmbox idbox"><div class="tmico">🪪</div><h2>'+esc(t("id_t"))+'</h2><p class="maphint idnotice">'+esc(t("id_notice"))+'</p><div class="idcamwrap"><video id="idvid" autoplay playsinline muted></video><canvas id="idcv" class="hide"></canvas></div><div class="idbtns" id="idbtns"></div></div>';
   document.body.appendChild(o);
   idPaintBtns();
-  getMedia("v").then(function(st){
+  getCameraOnly().then(function(st){
     if(!$("idbg")){st.getTracks().forEach(function(tr){tr.stop()});return}
     IDCAP.stream=st;var v=$("idvid");if(v){v.srcObject=st;try{var p=v.play();if(p&&p.catch)p.catch(function(){})}catch(e){}}
-  },function(e){mediaErr(e);idClose()});
+  },function(e){mediaErr(e,true);idClose()});
 }
 function idClose(){
   if(IDCAP.stream){try{IDCAP.stream.getTracks().forEach(function(tr){tr.stop()})}catch(e){}}
